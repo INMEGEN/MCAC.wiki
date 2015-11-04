@@ -1,57 +1,57 @@
 # Some ideas about an HT-seq Python API
 
-s = Sample('DM23')
+     s = Sample('DM23')
 
-s.fastqc()
-s.qualimap()
+     s.fastqc()
+     s.qualimap()
 
-s.alignReads()
-
-
-
-{'id': 'SDM23',
-'root_dir': '/path/to/run',
-'fastq': ['fastq/r1.fq.gz', 'fastq/r2.fq.gz'],
-}
+     s.alignReads()
 
 
 
-s = Study('mcac_exm_ii')
-
-s.paths = {
-'bwa' = '/path/to/bwa',
-'GATK' = '/path/to/GATK.jar',
-'java' = '/path/to/java',
-'samtools' = '/path/to/samtools',
-'vep' = '/path/to/variant_effect_predictor.pl',
-}
-
-
-s.discover_paths()
-
-s.root = '/path/to/mcac_exm_ii'
-s.fastqs = [('fastq/exm1_r1.fq.gz', 'fastq/exm1_r2.fq.gz'),
-            ('fastq/exm2_r1.fq.gz', 'fastq/exm2_r2.fq.gz')]
+     {'id': 'SDM23',
+     'root_dir': '/path/to/run',
+     'fastq': ['fastq/r1.fq.gz', 'fastq/r2.fq.gz'],
+     }
 
 
 
+     s = Study('mcac_exm_ii')
+
+     s.paths = {
+     'bwa' = '/path/to/bwa',
+     'GATK' = '/path/to/GATK.jar',
+     'java' = '/path/to/java',
+     'samtools' = '/path/to/samtools',
+     'vep' = '/path/to/variant_effect_predictor.pl',
+     }
 
 
+     s.discover_paths()
 
-s.queue = {'type' = 'htcondor',
-           'cores_per_job' = '32',
-           'append' = 'require = Machine = notron' }
-
-s.create_all_scripts()
+     s.root = '/path/to/mcac_exm_ii'
+     s.fastqs = [('fastq/exm1_r1.fq.gz', 'fastq/exm1_r2.fq.gz'),
+                 ('fastq/exm2_r1.fq.gz', 'fastq/exm2_r2.fq.gz')]
 
 
 
 
 
-s.create_qualimap_scripts(outdir='/tmp',
-                          queue_type='lsf')
 
-s.create_fastqc_scripts()
+     s.queue = {'type' = 'htcondor',
+                'cores_per_job' = '32',
+                'append' = 'require = Machine = notron' }
+
+     s.create_all_scripts()
+
+
+
+
+
+     s.create_qualimap_scripts(outdir='/tmp',
+                               queue_type='lsf')
+
+     s.create_fastqc_scripts()
 
 
 
